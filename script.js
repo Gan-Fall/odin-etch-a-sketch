@@ -30,9 +30,42 @@ function deleteGrid() {
 
 function mouseOverGridBox( e ) {
     const gridBox = e.target;
+
     if (!gridBox.style.backgroundColor) {
-        gridBox.style.backgroundColor = rgbToCSS(getRandomRGB());
+        let newColor = rgbToCSS(getRandomRGB());
+        gridBox.style.backgroundColor = newColor;
+        // Save first rgb value as a class
+        gridBox.classList.add(newColor);
+        // Second class will tell us which darkening step we're on
+        gridBox.classList.add("t1");
         return
+    } else {
+        // In case something goes wrong and we don't have a color and step class
+        if (!gridBox.classList[1] && !gridBox.classList[2]){
+            // Set background color to blank
+            gridBox.style.backgroundColor = "";
+            // Remove every class except gridBox
+            gridBox.classList.forEach(boxClass => {
+                if (boxClass !== "gridBox") gridBox.classList.remove(boxClass)
+            });
+            return
+        }
+
+        // We need to know original rgb color, for why see tests at the end of
+        // this file
+        let originalColor = gridBox.classList[1];
+        // The step we're on is just the number after the letter t in the last class
+        let step = +gridBox.classList[2].slice(1);
+
+        // Stop if we're at t10+
+        if (step <= 10) {
+            gridBox.style.backgroundColor =
+                // at t1 we'll interpolate 10%, then 20% at t2 and so on till t10 where
+                // we full interpolate to black
+                rgbToCSS(interpolateColors(CSSTorgb(originalColor), darkRGB, step/10));
+            gridBox.classList.remove(gridBox.classList[2]);
+            gridBox.classList.add("t" + (step + 1));
+        }
     }
 }
 
