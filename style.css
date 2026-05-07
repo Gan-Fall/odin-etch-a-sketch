@@ -1,0 +1,25 @@
+* {
+    box-sizing: border-box;
+}
+
+#grid {
+    width: 50vw;
+    height: 50vw;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.gridRow {
+    display: flex;
+    align-items: stretch;
+    flex: auto;
+}
+
+.gridBox {
+    flex: auto;
+    border-width: 1px;
+    border-style: solid;
+}
