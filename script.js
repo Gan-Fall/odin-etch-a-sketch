@@ -1,5 +1,6 @@
 const gridContainer = document.querySelector("#grid");
 const resizeButton = document.querySelector("#resizer button");
+const darkRGB = [0, 0, 0];
 
 function createGrid( size ) {
     for (let i = 0; i < size; i++) {
@@ -102,3 +103,36 @@ function interpolateColors(colorA, colorB, t) {
 
     return result
 }
+
+/* Test functions
+// Proves that if interpolate by 10% then 20% then 30%, it will reach black
+// in less than 10 steps
+function recursiveInterpolateA(colorA, colorB, t) {
+    if (t >= 1.1) return
+    let result = interpolateColors(colorA, colorB, t);
+    console.log(result);
+    recursiveInterpolateA(result, darkRGB, t + 0.1);
+}
+
+// Proves that inversely, only darkening by 10% every step will take
+// more than 10 to reach black
+function recursiveInterpolateB(colorA, colorB, t) {
+    if (colorA.filter(x => !x).length === 3) return
+    let result = interpolateColors(colorA, colorB, t);
+    console.log(result);
+    recursiveInterpolateB(result, darkRGB, 0.1);
+}
+
+// Proves we need to keep track of the original RGB value and darken it
+// by progressive 10% every step
+function recursiveInterpolateC(colorA, colorB, t) {
+    if (t >= 1) return
+    let result = interpolateColors(colorA, colorB, t);
+    console.log(t);
+    console.log(result);
+    recursiveInterpolateC(colorA, darkRGB, t + 0.1);
+}
+recursiveInterpolateA([255, 255, 255], darkRGB, 0);
+recursiveInterpolateB([255, 255, 255], darkRGB, 0.1);
+recursiveInterpolateC([255, 255, 255], darkRGB, 0);
+*/
