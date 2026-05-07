@@ -31,6 +31,7 @@ function mouseOverGridBox( e ) {
     const gridBox = e.target;
     if (!gridBox.style.backgroundColor) {
         gridBox.style.backgroundColor = rgbToCSS(getRandomRGB());
+        return
     }
 }
 
@@ -62,6 +63,10 @@ function getRandomRGB() {
     return result;
 }
 
+// source for this function is
+// https://stackoverflow.com/questions/1527803/generating-random-whole-numbers-in-javascript-in-a-specific-range
+// which in turn got it from
+// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random
 function getRandomInt(min, max) {
     min = Math.ceil(min);
     max = Math.floor(max);
@@ -71,4 +76,29 @@ function getRandomInt(min, max) {
 // Format our rgb object into a css string
 function rgbToCSS( rgb ) {
     return 'rgb(' + rgb.join(',') + ')'
+}
+
+// Format our rgb css string into an rgb object
+function CSSTorgb( rgbStr ) {
+    let splitStr = rgbStr.split(",");
+    let firstElement = splitStr[0].slice(4);
+    let lastElement = splitStr[2].slice(0, -1);
+    let result = [];
+    result.push(+firstElement);
+    result.push(+splitStr[1]);
+    result.push(+lastElement);
+    return result
+}
+
+function interpolateColors(colorA, colorB, t) {
+    // Source for this algorithm. Simply converted it from python to JS.
+    // https://stackoverflow.com/questions/60402063/how-can-i-darken-lighten-a-rgb-color
+    let result = [];
+    for (let i = 0; i < colorA.length; i++) {
+        let x = colorA[i];
+        let y = colorB[i];
+        result.push(Math.floor(x + (y - x) * t));
+    }
+
+    return result
 }
