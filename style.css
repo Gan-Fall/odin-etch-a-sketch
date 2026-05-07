@@ -2,9 +2,18 @@
     box-sizing: border-box;
 }
 
+#resizer {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#resizer button {
+    font-size: 21px;
+}
+
 #grid {
-    width: 50vw;
-    height: 50vw;
+    width: 45vw;
+    height: 45vw;
     margin-left: auto;
     margin-right: auto;
     display: flex;
